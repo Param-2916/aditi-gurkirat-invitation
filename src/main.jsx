@@ -18,8 +18,8 @@ const WEDDING = {
   date: '03 FEBRUARY 2027',
   weddingDate: new Date('2027-02-03T00:00:00+05:30').getTime(),
   goldenMoments: [
-    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Sundarkand', time: '10:00 AM', place: 'Jot Palace, Bunga Sahib' },
-    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Dinner & DJ', time: '7:00 PM', place: 'Jot Palace, Bunga Sahib' },
+    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Sundarkand', time: '10:00 AM', place: 'At their residence, The Sundersand' },
+    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Dinner & DJ', time: '7:00 PM', place: 'At their residence, The Sundersand' },
   ],
   ceremony: { day: 'WEDNESDAY', date: '03', month: 'FEBRUARY 2027', name: 'Reception of Barat', time: '8:00 PM', place: 'The Raj Mahal Resort, Morinda, Punjab' },
   rsvpFamilies: ['Bassi Family', 'Bansal Family', 'Soni Family'],
@@ -367,9 +367,9 @@ function Venue() {
       <div className="address-grid">
         <article className="address-block">
           <p className="section-label">GOLDEN MOMENTS · 31 JANUARY 2027</p>
-          <h3>Jot Palace</h3>
-          <p>Bunga Sahib</p>
-          <a className="venue-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Jot Palace, Bunga Sahib')}`} target="_blank" rel="noreferrer">
+          <h3>At their residence</h3>
+          <p>The Sundersand</p>
+          <a className="venue-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('The Sundersand')}`} target="_blank" rel="noreferrer">
             <Navigation size={14} aria-hidden="true" /> View on Google Maps
           </a>
         </article>
