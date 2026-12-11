@@ -369,9 +369,6 @@ function Venue() {
           <p className="section-label">GOLDEN MOMENTS · 31 JANUARY 2027</p>
           <h3>At their residence</h3>
           <p>The Sundersand</p>
-          <a className="venue-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('The Sundersand')}`} target="_blank" rel="noreferrer">
-            <Navigation size={14} aria-hidden="true" /> View on Google Maps
-          </a>
         </article>
         <article className="address-block address-featured">
           <p className="section-label">WEDDING VENUE</p>
