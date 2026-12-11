@@ -18,8 +18,8 @@ const WEDDING = {
   date: '03 FEBRUARY 2027',
   weddingDate: new Date('2027-02-03T00:00:00+05:30').getTime(),
   goldenMoments: [
-    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Sundarkand', time: '10:00 AM', place: 'At their residence, The Sundersand' },
-    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Dinner & DJ', time: '7:00 PM', place: 'At their residence, The Sundersand' },
+    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Sundarkand', time: '10:00 AM', place: "At the family's residence." },
+    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Dinner & DJ', time: '7:00 PM', place: 'Jot Palace, Bunga Sahib.' },
   ],
   ceremony: { day: 'WEDNESDAY', date: '03', month: 'FEBRUARY 2027', name: 'Reception of Barat', time: '8:00 PM', place: 'The Raj Mahal Resort, Morinda, Punjab' },
   rsvpFamilies: ['Bassi Family', 'Bansal Family', 'Soni Family'],
@@ -39,7 +39,7 @@ function Monogram({ className = '' }) {
   return imageAvailable ? (
     <img
       className={className}
-      src={assetUrl('assets/ag-monogram.svg')}
+      src={assetUrl('assets/ag-monogram.PNG')}
       alt="A plus G monogram"
       onError={() => setImageAvailable(false)}
     />
@@ -262,6 +262,7 @@ function Invitation() {
         <div className="card-border">
           <p className="card-small-title">A CELEBRATION OF LOVE</p>
           <p className="card-subline">Together with their families</p>
+          <Monogram className="card-monogram" />
           <h3>{WEDDING.bride} <span>&amp;</span> {WEDDING.groom}</h3>
           <div className="card-rule"><span aria-hidden="true">✧</span></div>
           <p className="card-inviting">request the pleasure of your company</p>
@@ -367,8 +368,11 @@ function Venue() {
       <div className="address-grid">
         <article className="address-block">
           <p className="section-label">GOLDEN MOMENTS · 31 JANUARY 2027</p>
-          <h3>At their residence</h3>
-          <p>The Sundersand</p>
+          <h3>Jot Palace</h3>
+          <p>Bunga Sahib</p>
+          <a className="venue-directions" href="https://www.google.com/maps/search/?api=1&query=Jot+Palace+Bunga+Sahib" target="_blank" rel="noreferrer">
+            <Navigation size={14} aria-hidden="true" /> View on Google Maps
+          </a>
         </article>
         <article className="address-block address-featured">
           <p className="section-label">WEDDING VENUE</p>

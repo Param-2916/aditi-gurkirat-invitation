@@ -332,6 +332,7 @@ img { display: block; max-width: 100%; }
 .card-rule span { font-size: 15px; }
 .card-inviting { margin: 0; color: var(--deep-rust); font: 600 18px/1.5 var(--serif); }
 .card-subline { margin: 5px auto 12px; color: #765d4d; font: italic 15px/1.6 var(--serif); }
+.card-monogram { display: block; width: 64px; height: 64px; margin: 8px auto 12px; object-fit: contain; }
 .card-border h3 { margin: 0; color: var(--dark-cocoa); font: 500 43px/1.05 var(--serif); }
 .card-date { margin: 25px 0 0; color: var(--deep-rust); font-size: 10px; letter-spacing: 2px; }
 
