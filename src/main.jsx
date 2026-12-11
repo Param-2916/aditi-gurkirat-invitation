@@ -6,6 +6,7 @@ import {
   MapPin,
   MessageCircle,
   Music2,
+  Navigation,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -229,7 +230,9 @@ function Hero({ isEntering }) {
       <div className="haveli-door" aria-hidden="true"><div className="door-light" /></div>
       <div className="hero-inner">
         <p className="eyebrow">A CELEBRATION OF LOVE &amp; TRADITION</p>
-        <Monogram className="hero-mark" />
+        <div className="hero-monogram-frame">
+          <Monogram className="hero-mark" />
+        </div>
         <p className="hero-kicker">WITH THE BLESSINGS OF OUR FAMILIES</p>
         <h1>{WEDDING.bride} <span>&amp;</span> {WEDDING.groom}</h1>
         <div className="gold-rule" />
@@ -260,7 +263,7 @@ function Invitation() {
           <p className="card-small-title">A CELEBRATION OF LOVE</p>
           <p className="card-subline">Together with their families</p>
           <h3>{WEDDING.bride} <span>&amp;</span> {WEDDING.groom}</h3>
-          <div className="card-rule" />
+          <div className="card-rule"><span aria-hidden="true">✧</span></div>
           <p className="card-inviting">request the pleasure of your company</p>
           <p className="card-date">{WEDDING.date}</p>
         </div>
@@ -307,18 +310,25 @@ function Events() {
   return (
     <section className="events section" id="events">
       <SectionHeading eyebrow="SAVE THE DATES" title="Golden Moments" detail="Join us as we celebrate together with family." />
-      <div className="event-list">
-        {WEDDING.goldenMoments.map((event, index) => (
-          <article className="event-row" key={`${event.date}-${event.name}`}>
-            <div className="event-date"><span>{event.day}</span><strong>{event.date}</strong><small>{event.month}</small></div>
-            <div className="event-info">
-              <h3>{event.name}</h3>
-              {event.time && <p className="event-time">{event.time}</p>}
-              <p className="event-place"><MapPin size={14} aria-hidden="true" />{event.place}</p>
-            </div>
-            <span className="event-index">0{index + 1}</span>
-          </article>
-        ))}
+      <div className="moments-composition">
+        <div className="moments-date" aria-label="Sunday 31 January 2027">
+          <span>SUNDAY</span>
+          <strong>31</strong>
+          <span>JANUARY</span>
+          <small>2027</small>
+        </div>
+        <div className="event-list">
+          {WEDDING.goldenMoments.map((event, index) => (
+            <article className="event-row" key={`${event.date}-${event.name}`}>
+              <div className="event-time-rail"><span>{event.time}</span><i aria-hidden="true" /></div>
+              <div className="event-info">
+                <h3>{event.name}</h3>
+                <p className="event-place"><MapPin size={14} aria-hidden="true" />{event.place}</p>
+              </div>
+              <span className="event-index">0{index + 1}</span>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -330,10 +340,21 @@ function WeddingJourney() {
   return (
     <section className="journey-section section" aria-labelledby="journey-title">
       <SectionHeading eyebrow={`${ceremony.day} · ${ceremony.date} ${ceremony.month}`} title="Wedding Ceremony" detail={`Celebrate the arrival of the Barat at ${ceremony.place}.`} titleId="journey-title" />
-      <div className="journey-track">
-        <article className="journey-stop">
-          <span className="journey-time">{ceremony.time}</span><h3>{ceremony.name}</h3><p>{ceremony.place}</p>
-        </article>
+      <div className="ceremony-composition">
+        <div className="ceremony-date" aria-label="Wednesday 3 February 2027">
+          <span>WEDNESDAY</span>
+          <strong>{ceremony.date}</strong>
+          <span>FEBRUARY</span>
+          <small>2027</small>
+        </div>
+        <div className="journey-track">
+          <article className="journey-stop">
+            <span className="journey-time">{ceremony.time}</span>
+            <span className="journey-marker" aria-hidden="true" />
+            <h3>{ceremony.name}</h3>
+            <p>{ceremony.place}</p>
+          </article>
+        </div>
       </div>
     </section>
   );
@@ -348,11 +369,17 @@ function Venue() {
           <p className="section-label">GOLDEN MOMENTS · 31 JANUARY 2027</p>
           <h3>Jot Palace</h3>
           <p>Bunga Sahib</p>
+          <a className="venue-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Jot Palace, Bunga Sahib')}`} target="_blank" rel="noreferrer">
+            <Navigation size={14} aria-hidden="true" /> View on Google Maps
+          </a>
         </article>
         <article className="address-block address-featured">
           <p className="section-label">WEDDING VENUE</p>
           <h3>The Raj Mahal Resort</h3>
           <p>Morinda, Punjab</p>
+          <a className="venue-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('The Raj Mahal Resort, Morinda, Punjab')}`} target="_blank" rel="noreferrer">
+            <Navigation size={14} aria-hidden="true" /> View on Google Maps
+          </a>
         </article>
       </div>
     </section>
@@ -364,7 +391,9 @@ function RSVP() {
     <section className="rsvp section" id="rsvp">
       <p className="section-label">R.S.V.P.</p>
       <h2>We would love to celebrate with you.</h2>
-      <p className="rsvp-copy">{WEDDING.rsvpFamilies.join(' · ')}</p>
+      <ul className="family-list">
+        {WEDDING.rsvpFamilies.map((family) => <li key={family}>{family}</li>)}
+      </ul>
       <div className="rsvp-actions">
         {WEDDING.contacts.map(({ number, whatsapp }) => (
           <a key={number} href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
@@ -383,7 +412,7 @@ function Footer({ isLocked }) {
       <Monogram className="closing-mark" />
       <h2>{WEDDING.bride} <span>&amp;</span> {WEDDING.groom}</h2>
       <p className="closing-date">{WEDDING.date}</p>
-      <p className="closing-note">With love, from our families.</p>
+      <p className="closing-note">With love and warmest wishes, from our families.</p>
       <div className="closing-rule closing-rule-bottom" />
       <small>A CELEBRATION OF LOVE</small>
     </footer>
