@@ -1,6 +1,6 @@
-# Saanjh — A Punjabi Wedding Story
+# Aditi & Gurkirat — Wedding Invitation
 
-Standalone React + Vite wedding invitation website for Jaspreet Singh & Ritika.
+Standalone React + Vite wedding invitation website.
 
 ## Run locally
 
@@ -12,14 +12,7 @@ Standalone React + Vite wedding invitation website for Jaspreet Singh & Ritika.
 
 ## Assets
 
-- `public/assets/jr-monogram.png` — transparent J & R monogram.
-- `public/assets/music.mp3` — background music that starts when the invitation is opened.
-- Pre-wedding photographs are not included yet; the gallery displays clearly labeled placeholders until the couple's photos are added.
+- `public/assets/music.mp3` — background music; playback is attempted after the guest's first scratch or tap interaction.
+- The A+G monogram is rendered as text.
 
-## Content to verify before publishing
-
-The religious verse and exact invitation wording were not available as verified text when this starter was created. Replace or confirm the family/invitation wording against the original card before publishing. The residence address is locality-level only; no house number has been supplied.
-
-## RSVP
-
-WhatsApp buttons use the two invitation numbers and open editable pre-filled drafts. No message is sent automatically.
+Wedding names, dates, venues, event details, RSVP contacts, and RSVP families are centralized in `src/main.jsx`.

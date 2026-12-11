@@ -1,48 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowDown,
-  ArrowDownRight,
-  Camera,
-  ChevronLeft,
-  ChevronRight,
   Instagram,
   MapPin,
   MessageCircle,
   Music2,
   Volume2,
   VolumeX,
-  X,
 } from 'lucide-react';
 import './style.css';
 
-const WEDDING_DATE = new Date('2026-11-15T00:00:00+05:30').getTime();
+const WEDDING = {
+  bride: 'Aditi',
+  groom: 'Gurkirat',
+  date: '03 FEBRUARY 2027',
+  weddingDate: new Date('2027-02-03T00:00:00+05:30').getTime(),
+  goldenMoments: [
+    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Sundarkand', time: '10:00 AM', place: 'Jot Palace, Bunga Sahib' },
+    { day: 'SUNDAY', date: '31', month: 'JANUARY 2027', name: 'Dinner & DJ', time: '7:00 PM', place: 'Jot Palace, Bunga Sahib' },
+  ],
+  ceremony: { day: 'WEDNESDAY', date: '03', month: 'FEBRUARY 2027', name: 'Reception of Barat', time: '8:00 PM', place: 'The Raj Mahal Resort, Morinda, Punjab' },
+  rsvpFamilies: ['Bassi Family', 'Bansal Family', 'Soni Family'],
+  contacts: [
+    { number: '+91 9417484818', whatsapp: '919417484818' },
+    { number: '+91 9463838018', whatsapp: '919463838018' },
+  ],
+};
 const MUSIC_VOLUME = 0.75;
+const DATE_HOLD_MS = 1700;
+const SCRATCH_FADE_MS = 560;
 const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
-const RSVP_MESSAGE = "Hello! We are delighted to celebrate Jaspreet and Ritika's wedding. Please count us in!";
-const INVITATION_VERSE = [
-  'ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥',
-  '',
-  'ਸਤਿਗੁਰੂ ਦਾਤੇ ਕਾਜ ਰਚਾਇਆ ਆਪਣੀ ਮਿਹਰ ਕਰਾਈ।',
-  'ਦਾਸਾਂ ਕਾਰਜ ਆਪ ਸਵਾਰੇ ਇਹ ਉਸ ਦੀ ਵਡਿਆਈ ॥',
-].join('\n');
-const FAMILY_INFORMATION = 'Nanke & Dadke';
-
-const celebrations = [
-  { day: 'FRIDAY', date: '13', month: 'NOVEMBER 2026', name: 'Sukhmani Sahib Path', time: '10:00 AM', place: 'Family Residence' },
-  { day: 'FRIDAY', date: '13', month: 'NOVEMBER 2026', name: 'Haldi', time: '4:00 PM', place: 'Family Residence' },
-  { day: 'SATURDAY', date: '14', month: 'NOVEMBER 2026', name: 'Jago', time: '7:00 PM', place: 'Family Residence' },
-  { day: 'SUNDAY', date: '15', month: 'NOVEMBER 2026', name: 'Sehra Bandi', time: '9:00 AM', place: 'Family Residence' },
-  { day: 'SUNDAY', date: '15', month: 'NOVEMBER 2026', name: 'Departure of Barat', time: '10:00 AM', place: 'Leaving for Pearl Green Palace' },
-  { day: 'SUNDAY', date: '15', month: 'NOVEMBER 2026', name: 'Wedding Ceremony', place: 'Pearl Green Palace' },
-];
-
-const galleryPhotos = [
-  { title: 'A moment together', description: 'Pre-wedding photograph placeholder' },
-  { title: 'In the golden hour', description: 'Pre-wedding photograph placeholder' },
-  { title: 'Before forever', description: 'Pre-wedding photograph placeholder' },
-];
 
 function Monogram({ className = '' }) {
   const [imageAvailable, setImageAvailable] = useState(true);
@@ -50,16 +38,144 @@ function Monogram({ className = '' }) {
   return imageAvailable ? (
     <img
       className={className}
-      src={assetUrl('assets/jr-monogram.png')}
-      alt="J and R monogram"
+      src={assetUrl('assets/ag-monogram.svg')}
+      alt="A plus G monogram"
       onError={() => setImageAvailable(false)}
     />
   ) : (
-    <span className={`text-monogram ${className}`} aria-label="J and R monogram">J<span>&amp;</span>R</span>
+    <span className={`text-monogram ${className}`} aria-label="A plus G monogram">A<span>+</span>G</span>
   );
 }
 
-function Intro({ onEnter, onExitComplete, isLeaving }) {
+function ScratchPanel({ onReveal, onUserInteraction, revealed }) {
+  const canvasRef = useRef(null);
+  const drawingRef = useRef(false);
+  const previousPointRef = useRef(null);
+  const revealedRef = useRef(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const surface = canvas?.parentElement;
+    const context = canvas?.getContext('2d', { willReadFrequently: true });
+    if (!canvas || !surface || !context) return undefined;
+
+    const paintSurface = () => {
+      const { width, height } = surface.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.globalCompositeOperation = 'source-over';
+      context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--antique-gold').trim();
+      context.fillRect(0, 0, width, height);
+      context.globalCompositeOperation = 'destination-out';
+    };
+
+    const resizeObserver = new ResizeObserver(paintSurface);
+    resizeObserver.observe(surface);
+    paintSurface();
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  const getPoint = (event) => {
+    const bounds = canvasRef.current.getBoundingClientRect();
+    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+  };
+
+  const scratchAt = (point) => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context) return;
+    const bounds = canvas.getBoundingClientRect();
+    context.globalCompositeOperation = 'destination-out';
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.lineWidth = Math.max(34, Math.min(bounds.width, bounds.height) * 0.2);
+    const previous = previousPointRef.current || point;
+    context.beginPath();
+    context.moveTo(previous.x, previous.y);
+    context.lineTo(point.x, point.y);
+    context.stroke();
+    previousPointRef.current = point;
+  };
+
+  const checkRevealProgress = () => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context || revealedRef.current) return;
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+    const stride = 8;
+    let sampled = 0;
+    let cleared = 0;
+    for (let y = 3; y < canvas.height; y += stride) {
+      for (let x = 3; x < canvas.width; x += stride) {
+        sampled += 1;
+        if (data[(y * canvas.width + x) * 4 + 3] < 128) cleared += 1;
+      }
+    }
+    if (cleared / sampled >= 0.55) {
+      revealedRef.current = true;
+      onReveal();
+    }
+  };
+
+  const handlePointerDown = (event) => {
+    if (revealedRef.current) return;
+    event.preventDefault();
+    onUserInteraction();
+    drawingRef.current = true;
+    previousPointRef.current = getPoint(event);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    scratchAt(previousPointRef.current);
+  };
+
+  const handlePointerMove = (event) => {
+    if (!drawingRef.current || revealedRef.current) return;
+    scratchAt(getPoint(event));
+  };
+
+  const handlePointerEnd = () => {
+    if (!drawingRef.current) return;
+    drawingRef.current = false;
+    previousPointRef.current = null;
+    checkRevealProgress();
+  };
+
+  return (
+    <div className={`scratch-panel intro-enter${revealed ? ' is-revealed' : ''}`}>
+      <div className="scratch-date" aria-hidden={!revealed} aria-live="polite">
+        <span>SAVE THE DATE</span>
+        <strong>{WEDDING.date}</strong>
+      </div>
+      <canvas
+        ref={canvasRef}
+        className="scratch-surface"
+        aria-hidden="true"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+      />
+      {!revealed && <span className="scratch-instruction">SCRATCH TO REVEAL</span>}
+    </div>
+  );
+}
+
+function Intro({ onEnter, onExitComplete, onUserInteraction, isLeaving }) {
+  const [revealed, setRevealed] = useState(false);
+  const revealStartedRef = useRef(false);
+  const openTimerRef = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(openTimerRef.current), []);
+
+  const revealDate = () => {
+    if (revealStartedRef.current) return;
+    revealStartedRef.current = true;
+    setRevealed(true);
+    const fadeDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : SCRATCH_FADE_MS;
+    openTimerRef.current = window.setTimeout(onEnter, DATE_HOLD_MS + fadeDuration);
+  };
+
   return (
     <section
       className={`intro-screen${isLeaving ? ' is-leaving' : ''}`}
@@ -70,14 +186,16 @@ function Intro({ onEnter, onExitComplete, isLeaving }) {
         if (event.target === event.currentTarget && event.animationName === 'intro-exit') onExitComplete();
       }}
     >
-      <div className="intro-grain" />
       <div className="intro-frame">
-        <p className="intro-wordmark">SAANJH <span>·</span> A PUNJABI WEDDING STORY</p>
+        <p className="intro-wordmark">ADITI &amp; GURKIRAT <span>·</span> A WEDDING CELEBRATION</p>
         <Monogram className="intro-monogram" />
         <p className="intro-instruction">A celebration of love, family &amp; tradition</p>
-        <button className="intro-enter" onClick={onEnter}>
-          OPEN INVITATION <ArrowDown size={15} aria-hidden="true" />
-        </button>
+        <ScratchPanel onReveal={revealDate} onUserInteraction={onUserInteraction} revealed={revealed} />
+        {!revealed && (
+          <button className="scratch-fallback" onClick={() => { onUserInteraction(); revealDate(); }}>
+            Tap to reveal
+          </button>
+        )}
       </div>
     </section>
   );
@@ -86,14 +204,13 @@ function Intro({ onEnter, onExitComplete, isLeaving }) {
 function SiteHeader({ onToggleMusic, musicPlaying, isLocked }) {
   return (
     <header className="topbar" inert={isLocked}>
-      <a href="#home" className="brand" aria-label="Saanjh home">
+      <a href="#home" className="brand" aria-label={`${WEDDING.bride} and ${WEDDING.groom} home`}>
         <Monogram className="brand-mark" />
-        <span>SAANJH</span>
+        <span>{WEDDING.bride} &amp; {WEDDING.groom}</span>
       </a>
       <nav aria-label="Main navigation">
         <a href="#invitation">Invitation</a>
         <a href="#events">Celebrations</a>
-        <a href="#gallery">Gallery</a>
         <a href="#venue">Venue</a>
         <a href="#rsvp">RSVP</a>
       </nav>
@@ -114,10 +231,9 @@ function Hero({ isEntering }) {
         <p className="eyebrow">A CELEBRATION OF LOVE &amp; TRADITION</p>
         <Monogram className="hero-mark" />
         <p className="hero-kicker">WITH THE BLESSINGS OF OUR FAMILIES</p>
-        <h1>Jaspreet Singh <span>&amp;</span> Ritika</h1>
-        <p className="punjabi" lang="pa">ਜਸਪ੍ਰੀਤ ਸਿੰਘ ਅਤੇ ਰਿਤਿਕਾ</p>
+        <h1>{WEDDING.bride} <span>&amp;</span> {WEDDING.groom}</h1>
         <div className="gold-rule" />
-        <p className="hero-date">15 <span>·</span> NOVEMBER <span>·</span> 2026</p>
+        <p className="hero-date">{WEDDING.date}</p>
         <a className="hero-scroll" href="#invitation">DISCOVER OUR STORY <ArrowDown size={14} aria-hidden="true" /></a>
       </div>
     </section>
@@ -138,21 +254,15 @@ function SectionHeading({ eyebrow, title, detail, titleId }) {
 function Invitation() {
   return (
     <section className="invitation section" id="invitation">
-      <SectionHeading eyebrow="A FORMAL INVITATION" title="With joy in our hearts" detail="Together with our families, we invite you to share in our wedding celebration." />
+      <SectionHeading eyebrow="A FORMAL INVITATION" title="With joy in our hearts" detail={`Together with our families, we invite you to celebrate the wedding of ${WEDDING.bride} and ${WEDDING.groom}.`} />
       <article className="parchment-card">
         <div className="card-border">
-          <p className="card-small-title">THE BLESSINGS OF THE ALMIGHTY</p>
-          <p className="invitation-verse" lang="pa">{INVITATION_VERSE}</p>
+          <p className="card-small-title">A CELEBRATION OF LOVE</p>
+          <p className="card-subline">Together with their families</p>
+          <h3>{WEDDING.bride} <span>&amp;</span> {WEDDING.groom}</h3>
           <div className="card-rule" />
-          <p className="card-inviting">Mrs. Surinder Kaur &amp; Mr. Balbir Singh</p>
-          <p className="card-subline">request the honour of your presence at the wedding of</p>
-          <h3>Jaspreet Singh <span>&amp;</span> Ritika</h3>
-          <p className="card-punjabi" lang="pa">ਜਸਪ੍ਰੀਤ ਸਿੰਘ ਅਤੇ ਰਿਤਿਕਾ</p>
-          <div className="card-rule" />
-          <p className="family-copy"><strong>In heavenly blessings</strong><br />Late Sardarni Sham Kaur &amp; Late Sardar Ajit Singh</p>
-          <p className="family-copy bride-copy">Ritika, daughter of Smt. Kiran &amp; Sh. Upinder Kumar of Nangal (Ropar).</p>
-          <div className="family-listing"><span>W.B.C.F.:</span><p>{FAMILY_INFORMATION}</p></div>
-          <p className="card-date">15 NOVEMBER 2026</p>
+          <p className="card-inviting">request the pleasure of your company</p>
+          <p className="card-date">{WEDDING.date}</p>
         </div>
       </article>
     </section>
@@ -166,7 +276,7 @@ function Countdown() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const remaining = WEDDING_DATE - now;
+  const remaining = WEDDING.weddingDate - now;
   const values = remaining <= 0
     ? null
     : [
@@ -180,7 +290,7 @@ function Countdown() {
     <section className="countdown-section section">
       <p className="section-label">UNTIL WE SAY “I DO”</p>
       {values ? (
-        <div className="countdown" aria-label="Countdown to 15 November 2026">
+        <div className="countdown" aria-label={`Countdown to ${WEDDING.date}`}>
           {values.map(([label, value]) => (
             <div className="count-unit" key={label}>
               <strong>{String(value).padStart(2, '0')}</strong>
@@ -196,9 +306,9 @@ function Countdown() {
 function Events() {
   return (
     <section className="events section" id="events">
-      <SectionHeading eyebrow="SAVE THE DATES" title="Wedding Celebrations" detail="Three days together, surrounded by family and tradition." />
+      <SectionHeading eyebrow="SAVE THE DATES" title="Golden Moments" detail="Join us as we celebrate together with family." />
       <div className="event-list">
-        {celebrations.map((event, index) => (
+        {WEDDING.goldenMoments.map((event, index) => (
           <article className="event-row" key={`${event.date}-${event.name}`}>
             <div className="event-date"><span>{event.day}</span><strong>{event.date}</strong><small>{event.month}</small></div>
             <div className="event-info">
@@ -214,100 +324,15 @@ function Events() {
   );
 }
 
-function PhotoPlaceholder({ photo, className = '' }) {
-  return (
-    <div className={`photo-placeholder ${className}`}>
-      <span className="photo-placeholder-number" aria-hidden="true">SAANJH · 0{galleryPhotos.indexOf(photo) + 1}</span>
-      <Camera size={30} strokeWidth={1} aria-hidden="true" />
-      <span className="photo-placeholder-title">{photo.title}</span>
-      <span className="photo-placeholder-note">{photo.description}</span>
-    </div>
-  );
-}
-
-function Gallery() {
-  const [selectedIndex, setSelectedIndex] = useState(null);
-
-  useEffect(() => {
-    if (selectedIndex === null) return undefined;
-    const closeOnKey = (event) => {
-      if (event.key === 'Escape') setSelectedIndex(null);
-      if (event.key === 'ArrowLeft') {
-        setSelectedIndex((current) => (current - 1 + galleryPhotos.length) % galleryPhotos.length);
-      }
-      if (event.key === 'ArrowRight') {
-        setSelectedIndex((current) => (current + 1) % galleryPhotos.length);
-      }
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', closeOnKey);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', closeOnKey);
-    };
-  }, [selectedIndex]);
-
-  const showPrevious = () => {
-    setSelectedIndex((current) => (current - 1 + galleryPhotos.length) % galleryPhotos.length);
-  };
-  const showNext = () => {
-    setSelectedIndex((current) => (current + 1) % galleryPhotos.length);
-  };
-
-  return (
-    <section className="gallery section" id="gallery" aria-labelledby="gallery-title">
-      <SectionHeading eyebrow="BEFORE THE BIG DAY" title="A Glimpse Before Forever" detail="A few moments from the beginning of our forever." titleId="gallery-title" />
-      <div className="gallery-grid">
-        {galleryPhotos.map((photo, index) => (
-          <button
-            className={`gallery-item gallery-item-${index + 1}`}
-            key={photo.title}
-            onClick={() => setSelectedIndex(index)}
-            aria-label={`Open ${photo.description.toLowerCase()} ${index + 1}`}
-          >
-            <PhotoPlaceholder photo={photo} />
-            <span className="gallery-open-label">VIEW MOMENT <ArrowDownRight size={13} aria-hidden="true" /></span>
-          </button>
-        ))}
-      </div>
-      {selectedIndex !== null && createPortal(
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label="Pre-wedding photo gallery" onClick={() => setSelectedIndex(null)}>
-          <button className="lightbox-close" onClick={() => setSelectedIndex(null)} aria-label="Close gallery">
-            <X size={21} aria-hidden="true" />
-          </button>
-          <button className="lightbox-previous" onClick={(event) => { event.stopPropagation(); showPrevious(); }} aria-label="Previous photo">
-            <ChevronLeft size={25} aria-hidden="true" />
-          </button>
-          <div className="lightbox-content" onClick={(event) => event.stopPropagation()}>
-            <PhotoPlaceholder photo={galleryPhotos[selectedIndex]} className="lightbox-placeholder" />
-            <p className="lightbox-caption">{galleryPhotos[selectedIndex].title} <span>· {selectedIndex + 1} / {galleryPhotos.length}</span></p>
-          </div>
-          <button className="lightbox-next" onClick={(event) => { event.stopPropagation(); showNext(); }} aria-label="Next photo">
-            <ChevronRight size={25} aria-hidden="true" />
-          </button>
-        </div>,
-        document.body,
-      )}
-    </section>
-  );
-}
-
 function WeddingJourney() {
+  const ceremony = WEDDING.ceremony;
+
   return (
     <section className="journey-section section" aria-labelledby="journey-title">
-      <SectionHeading eyebrow="SUNDAY · 15 NOVEMBER 2026" title="The wedding day journey" detail="From the family residence to Pearl Green Palace." titleId="journey-title" />
+      <SectionHeading eyebrow={`${ceremony.day} · ${ceremony.date} ${ceremony.month}`} title="Wedding Ceremony" detail={`Celebrate the arrival of the Barat at ${ceremony.place}.`} titleId="journey-title" />
       <div className="journey-track">
         <article className="journey-stop">
-          <span className="journey-time">9:00 AM</span><h3>Sehra Bandi</h3><p>Family Residence</p>
-        </article>
-        <div className="journey-connector"><span>THE BARAT DEPARTS</span><ArrowDown size={17} aria-hidden="true" /></div>
-        <article className="journey-stop journey-departure">
-          <span className="journey-time">10:00 AM</span><h3>Departure of Barat</h3><p>Leaving for Pearl Green Palace</p>
-        </article>
-        <div className="journey-connector"><span>ARRIVAL AT THE VENUE</span><ArrowDown size={17} aria-hidden="true" /></div>
-        <article className="journey-stop journey-ceremony">
-          <span className="journey-time">WITH BLESSINGS</span><h3>Wedding Ceremony</h3><p>Pearl Green Palace</p>
+          <span className="journey-time">{ceremony.time}</span><h3>{ceremony.name}</h3><p>{ceremony.place}</p>
         </article>
       </div>
     </section>
@@ -320,14 +345,14 @@ function Venue() {
       <SectionHeading eyebrow="GATHER WITH US" title="The places that bring us together" />
       <div className="address-grid">
         <article className="address-block">
-          <p className="section-label">FAMILY RESIDENCE</p>
-          <h3>Where the day begins</h3>
-          <p>Residence of the family,<br />Mohalla Keshgarh Sahib,<br />Sri Anandpur Sahib,<br />Rupnagar (Ropar), Punjab – 140118.</p>
+          <p className="section-label">GOLDEN MOMENTS · 31 JANUARY 2027</p>
+          <h3>Jot Palace</h3>
+          <p>Bunga Sahib</p>
         </article>
         <article className="address-block address-featured">
           <p className="section-label">WEDDING VENUE</p>
-          <h3>Pearl Green Palace</h3>
-          <p>Nangal–Anandpur Sahib Road,<br />Village Surewal,<br />Sri Anandpur Sahib, Punjab.</p>
+          <h3>The Raj Mahal Resort</h3>
+          <p>Morinda, Punjab</p>
         </article>
       </div>
     </section>
@@ -335,20 +360,15 @@ function Venue() {
 }
 
 function RSVP() {
-  const contacts = [
-    { number: '94175-57343', url: 'https://wa.me/919417557343' },
-    { number: '76269-57343', url: 'https://wa.me/917626955743' },
-  ];
-
   return (
     <section className="rsvp section" id="rsvp">
-      <p className="section-label">KINDLY REPLY</p>
+      <p className="section-label">R.S.V.P.</p>
       <h2>We would love to celebrate with you.</h2>
-      <p className="rsvp-copy">Send your family a note on WhatsApp.</p>
+      <p className="rsvp-copy">{WEDDING.rsvpFamilies.join(' · ')}</p>
       <div className="rsvp-actions">
-        {contacts.map(({ number, url }) => (
-          <a key={number} href={`${url}?text=${encodeURIComponent(RSVP_MESSAGE)}`} target="_blank" rel="noreferrer">
-            <MessageCircle size={17} aria-hidden="true" /> RSVP · {number}
+        {WEDDING.contacts.map(({ number, whatsapp }) => (
+          <a key={number} href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
+            <MessageCircle size={17} aria-hidden="true" /> {number}
           </a>
         ))}
       </div>
@@ -361,11 +381,11 @@ function Footer({ isLocked }) {
     <footer className="closing" inert={isLocked}>
       <div className="closing-rule" />
       <Monogram className="closing-mark" />
-      <h2>Jaspreet Singh <span>&amp;</span> Ritika</h2>
-      <p className="closing-date">15 NOVEMBER 2026</p>
+      <h2>{WEDDING.bride} <span>&amp;</span> {WEDDING.groom}</h2>
+      <p className="closing-date">{WEDDING.date}</p>
       <p className="closing-note">With love, from our families.</p>
       <div className="closing-rule closing-rule-bottom" />
-      <small>SAANJH · A PUNJABI WEDDING STORY</small>
+      <small>A CELEBRATION OF LOVE</small>
     </footer>
   );
 }
@@ -374,8 +394,8 @@ function StudioCredit({ isLocked }) {
   return (
     <section className="studio-credit" aria-label="Wedding film studio" inert={isLocked}>
       <h2>NATIONAL VIDEO</h2>
-      <p className="studio-tagline">Wedding Films &amp; Cinematic Photography</p>
-      <a href="https://www.instagram.com/national_video_aps/" target="_blank" rel="noreferrer">
+      <p className="studio-tagline">Wedding Films &amp; Creative Studio</p>
+      <a href="https://www.instagram.com/national_video_aps?fqnt=cTh3bmd0eHhwbXB0&amp;utm_source=qr" target="_blank" rel="noreferrer">
         <Instagram size={14} aria-hidden="true" /> @national_video_aps
       </a>
       <p className="studio-closing">Capturing moments. Creating memories.</p>
@@ -410,10 +430,23 @@ function App() {
   const [introVisible, setIntroVisible] = useState(true);
   const [introLeaving, setIntroLeaving] = useState(false);
   const transitionStartedRef = useRef(false);
+  const musicStartAttemptedRef = useRef(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [audioAvailable, setAudioAvailable] = useState(true);
   const audioRef = useRef(null);
+
+  useEffect(() => {
+    if (!introVisible) return undefined;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+    };
+  }, [introVisible]);
 
   useEffect(() => {
     const sections = document.querySelectorAll('.section, .closing, .studio-credit');
@@ -446,6 +479,12 @@ function App() {
     }
   };
 
+  const startMusicAfterInteraction = () => {
+    if (musicStartAttemptedRef.current) return;
+    musicStartAttemptedRef.current = true;
+    startMusic();
+  };
+
   const toggleMusic = () => {
     const audio = audioRef.current;
     if (!audio || !audioAvailable) return;
@@ -458,7 +497,6 @@ function App() {
   };
 
   const openInvitation = () => {
-    startMusic();
     enterInvitation();
   };
 
@@ -472,14 +510,13 @@ function App() {
 
   return (
     <>
-      {introVisible && <Intro onEnter={openInvitation} onExitComplete={completeIntroExit} isLeaving={introLeaving} />}
+      {introVisible && <Intro onEnter={openInvitation} onExitComplete={completeIntroExit} onUserInteraction={startMusicAfterInteraction} isLeaving={introLeaving} />}
       <SiteHeader onToggleMusic={toggleMusic} musicPlaying={musicPlaying} isLocked={introVisible} />
       <main inert={introVisible}>
         <Hero isEntering={introLeaving} />
         <Invitation />
         <Countdown />
         <Events />
-        <Gallery />
         <WeddingJourney />
         <Venue />
         <RSVP />
