@@ -71,7 +71,7 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
 }
 .intro-wordmark span { color: var(--antique-gold); padding: 0 5px; }
-.intro-monogram { width: 116px; height: 116px; object-fit: contain; margin: 36px auto 24px; filter: drop-shadow(0 0 22px #c3a06455); animation: monogram-arrive 850ms ease-out both, gold-sweep 4.8s 800ms ease-in-out infinite; }
+.intro-monogram { width: 128px; height: 128px; object-fit: contain; margin: 36px auto 24px; filter: drop-shadow(0 0 22px #c3a06455); animation: monogram-arrive 850ms ease-out both, gold-sweep 4.8s 800ms ease-in-out infinite; }
 .text-monogram { display: inline-flex; align-items: center; justify-content: center; color: var(--antique-gold); font: 500 46px/.9 var(--serif); }
 .text-monogram span { margin: 0 2px; font-size: .58em; font-style: italic; }
 .intro-instruction { margin: 14px 0 0; text-transform: none; letter-spacing: .5px; font-size: 12px; }
@@ -162,7 +162,7 @@ img { display: block; max-width: 100%; }
   background: #3c2923;
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 3px; }
-.brand-mark { width: 38px; height: 38px; object-fit: contain; }
+.brand-mark { width: 42px; height: 42px; object-fit: contain; }
 .brand .text-monogram { font-size: 25px; }
 .topbar nav { display: flex; gap: 30px; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; }
 .topbar nav a, .header-music { transition: color 180ms ease; }
@@ -265,7 +265,7 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
 }
 .eyebrow { color: var(--antique-gold); }
-.hero-mark { position: relative; z-index: 1; width: 86px; height: 86px; object-fit: contain; filter: drop-shadow(0 0 18px #c3a06477); }
+.hero-mark { position: relative; z-index: 1; width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 0 18px #c3a06477); }
 .hero-mark.text-monogram { font-size: 57px; }
 .hero-kicker { color: #e6d2b5b8; font-size: 9px; letter-spacing: 2.2px; }
 .hero h1 {
@@ -332,7 +332,7 @@ img { display: block; max-width: 100%; }
 .card-rule span { font-size: 15px; }
 .card-inviting { margin: 0; color: var(--deep-rust); font: 600 18px/1.5 var(--serif); }
 .card-subline { margin: 5px auto 12px; color: #765d4d; font: italic 15px/1.6 var(--serif); }
-.card-monogram { display: block; width: 64px; height: 64px; margin: 8px auto 12px; object-fit: contain; }
+.card-monogram { display: block; width: 72px; height: 72px; margin: 8px auto 12px; object-fit: contain; }
 .card-border h3 { margin: 0; color: var(--dark-cocoa); font: 500 43px/1.05 var(--serif); }
 .card-date { margin: 25px 0 0; color: var(--deep-rust); font-size: 10px; letter-spacing: 2px; }
 
@@ -446,7 +446,7 @@ img { display: block; max-width: 100%; }
   background: #30221e;
 }
 .closing-rule { width: min(100%, 170px); height: 1px; background: linear-gradient(90deg, transparent, var(--antique-gold), transparent); animation: rule-glow 4.5s ease-in-out infinite; }
-.closing-mark { width: 94px; height: 94px; margin: 23px 0 14px; object-fit: contain; filter: drop-shadow(0 0 21px #c3a0643d); }
+.closing-mark { width: 104px; height: 104px; margin: 23px 0 14px; object-fit: contain; filter: drop-shadow(0 0 21px #c3a0643d); }
 .closing-mark.text-monogram { font-size: 46px; }
 .closing h2 { margin: 0; font: 500 clamp(42px, 5vw, 56px)/1.05 var(--serif); }
 .closing-date { margin: 13px 0 0; color: var(--antique-gold); font-size: 9px; }
@@ -518,7 +518,7 @@ img { display: block; max-width: 100%; }
   html { scroll-padding-top: 62px; }
   .topbar { height: 62px; padding: 0 16px; }
   .brand { gap: 7px; font-size: 10px; letter-spacing: 2px; }
-  .brand-mark { width: 34px; height: 34px; }
+  .brand-mark { width: 38px; height: 38px; }
   .brand .text-monogram { font-size: 22px; }
   .topbar nav { display: none; }
   .header-music { min-height: 38px; padding: 0 9px; }
@@ -530,7 +530,7 @@ img { display: block; max-width: 100%; }
   .haveli-door { width: min(78vw, 520px); height: 87%; }
   .hero-inner { width: min(100% - 30px, 600px); padding: 52px 7px 55px; }
   .eyebrow { font-size: 8px; letter-spacing: 1.5px; }
-  .hero-mark { width: 68px; height: 68px; margin: 22px auto 9px; }
+  .hero-mark { width: 74px; height: 74px; margin: 22px auto 9px; }
   .hero-mark.text-monogram { font-size: 49px; }
   .hero-kicker { font-size: 8px; letter-spacing: 1.4px; }
   .hero h1 { margin-top: 14px; font-size: 47px; }
@@ -602,7 +602,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 760px) {
   .hero-monogram-frame { width: 118px; height: 128px; margin: 20px auto 13px; }
   .hero-monogram-frame::before { border-radius: 58px 58px 0 0; }
-  .hero-mark { width: 68px; height: 68px; margin: 0; }
+  .hero-mark { width: 74px; height: 74px; margin: 0; }
   .moments-composition { grid-template-columns: minmax(0, 1fr); gap: 29px; }
   .moments-date { width: min(100%, 210px); padding: 18px 15px; }
   .moments-date strong { font-size: 80px; }
